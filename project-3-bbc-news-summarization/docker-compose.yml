@@ -1,0 +1,46 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      BBC_DATA_DIR: /data
+      MODELS_DIR: /models
+      BBC_DATASET_URL: ${BBC_DATASET_URL:-}
+      BBC_ALLOW_SAMPLE: ${BBC_ALLOW_SAMPLE:-false}
+      BBC_MAX_DOCS: ${BBC_MAX_DOCS:-}
+      LABEL_THRESHOLD: ${LABEL_THRESHOLD:-0.5}
+      SPLIT_SEED: ${SPLIT_SEED:-42}
+      N_JOBS: ${N_JOBS:-2}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./data:/data             # put the BBC News Summary dataset here
+      - models:/models           # persistent model artifacts
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  ui:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000   # REST only - the UI has no access to ML code or model files
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+  notebook:                      # optional: docker compose --profile notebook up
+    profiles: ["notebook"]
+    build: ./notebooks
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./notebooks:/work
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8888:8888"
+
+volumes:
+  models:
