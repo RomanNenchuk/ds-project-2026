@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      LOG_LEVEL: INFO
+    volumes:
+      - ./data:/app/data        # dataset persists on the host
+      - ./models:/app/models    # trained model persists on the host
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000  # service-to-service address inside the compose network
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

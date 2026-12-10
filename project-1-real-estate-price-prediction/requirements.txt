@@ -1,0 +1,6 @@
+# Local development: everything (API + UI + notebook + tests)
+-r requirements-api.txt
+-r requirements-ui.txt
+jupyter==1.1.1
+pytest==9.2.0
+httpx==0.29.0
