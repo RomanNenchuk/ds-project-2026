@@ -14,8 +14,8 @@ jobs:
       run:
         working-directory: project-1-real-estate-price-prediction
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -29,8 +29,8 @@ jobs:
       run:
         working-directory: project-2-rossmann-sales-forecasting
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -40,12 +40,15 @@ jobs:
   project-3:
     name: "Project 3 · BBC news summarization"
     runs-on: ubuntu-latest
+    env:
+      MODELS_DIR: ${{ runner.temp }}/models
+      BBC_DATA_DIR: ${{ runner.temp }}/data
     defaults:
       run:
         working-directory: project-3-bbc-news-summarization
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
