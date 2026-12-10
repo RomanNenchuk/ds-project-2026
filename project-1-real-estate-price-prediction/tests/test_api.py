@@ -1,4 +1,5 @@
 """End-to-end tests of the REST API (in-process TestClient)."""
+import pytest
 
 
 def test_health_and_no_model(client):
@@ -20,8 +21,10 @@ def test_train_and_predict(trained_client):
     feats = {"city": "Austin", "living_area_sqft": 1800, "bedrooms": 3, "has_pool": 1}
     p = c.post("/predict", json={"features": feats})
     assert p.status_code == 200 and p.json()["predicted_price"] > 0
-    # deterministic
-    assert p.json() == c.post("/predict", json={"features": feats}).json()
+    # deterministic (up to float summation order of parallel trees)
+    again = c.post("/predict", json={"features": feats}).json()
+    assert again["model_type"] == p.json()["model_type"]
+    assert again["predicted_price"] == pytest.approx(p.json()["predicted_price"], rel=1e-9)
 
 
 def test_train_response_contents(client):
