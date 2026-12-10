@@ -40,9 +40,6 @@ jobs:
   project-3:
     name: "Project 3 · BBC news summarization"
     runs-on: ubuntu-latest
-    env:
-      MODELS_DIR: ${{ runner.temp }}/models
-      BBC_DATA_DIR: ${{ runner.temp }}/data
     defaults:
       run:
         working-directory: project-3-bbc-news-summarization
@@ -53,8 +50,14 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Backend tests
+        env:
+          MODELS_DIR: ${{ runner.temp }}/models
+          BBC_DATA_DIR: ${{ runner.temp }}/data
         working-directory: project-3-bbc-news-summarization/backend
         run: pip install -r requirements-dev.txt && pytest -v
       - name: Frontend tests
+        env:
+          MODELS_DIR: ${{ runner.temp }}/models
+          BBC_DATA_DIR: ${{ runner.temp }}/data
         working-directory: project-3-bbc-news-summarization/frontend
         run: pip install -r requirements-dev.txt && pytest -v
