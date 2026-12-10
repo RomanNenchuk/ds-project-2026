@@ -1,0 +1,57 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  project-1:
+    name: "Project 1 · Real estate price prediction"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project-1-real-estate-price-prediction
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-api.txt pytest==9.2.0 httpx==0.29.0
+      - run: pytest -v
+
+  project-2:
+    name: "Project 2 · Rossmann sales forecasting"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project-2-rossmann-sales-forecasting
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-api.txt pytest==8.3.3 httpx==0.27.2
+      - run: pytest -v
+
+  project-3:
+    name: "Project 3 · BBC news summarization"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project-3-bbc-news-summarization
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Backend tests
+        working-directory: project-3-bbc-news-summarization/backend
+        run: pip install -r requirements-dev.txt && pytest -v
+      - name: Frontend tests
+        working-directory: project-3-bbc-news-summarization/frontend
+        run: pip install -r requirements-dev.txt && pytest -v
