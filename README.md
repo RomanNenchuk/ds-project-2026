@@ -49,7 +49,7 @@ Local run without Docker and the test commands are described in each project's R
 | Project 1 — real estate price prediction | [reports/project-1-report.pdf](reports/project-1-report.pdf) |
 | Project 2 — Rossmann sales forecasting | [reports/project-2-report.pdf](reports/project-2-report.pdf) |
 | Project 3 — BBC news summarization | [reports/project-3-report.pdf](reports/project-3-report.pdf) |
-| Answers to the course control questions (in Ukrainian) | [reports/control-questions-report.docx](reports/control-questions-report.docx) |
+| Answers to the course control questions (in Ukrainian) | [reports/answers.txt](reports/answers.txt) · [DOCX](reports/control-questions-report.docx) |
 
 ## Data and models in git
 
