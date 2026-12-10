@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env
+
+# Datasets and trained models are not versioned (regenerated or mounted at runtime)
+project-1-real-estate-price-prediction/data/*.csv
+project-1-real-estate-price-prediction/models/*.joblib
+project-2-rossmann-sales-forecasting/data/*.csv
+project-2-rossmann-sales-forecasting/models/*/
+project-3-bbc-news-summarization/data/*
+!project-3-bbc-news-summarization/data/README.md
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
