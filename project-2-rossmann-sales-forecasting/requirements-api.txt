@@ -1,0 +1,13 @@
+# Backend image (Docker). tensorflow-cpu = same Keras 3 build without CUDA, much smaller image.
+fastapi==0.115.4
+uvicorn[standard]==0.32.0
+pydantic==2.9.2
+python-dotenv==1.0.1
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+lightgbm==4.5.0
+tensorflow-cpu==2.16.2
+keras==3.6.0
+joblib==1.4.2
+pyarrow==17.0.0

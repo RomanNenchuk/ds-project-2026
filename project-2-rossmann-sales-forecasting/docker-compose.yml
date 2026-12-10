@@ -1,0 +1,31 @@
+# One command:  docker compose up --build
+#   UI  → http://localhost:8501      API docs → http://localhost:8000/docs
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${DATA_PATH:-./data}:/data:ro      # rossm_train_df.csv + rossm_test_df.csv
+      - models:/app/models                  # trained models survive container restarts
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000              # service name = hostname inside the compose network
+    volumes:
+      - ${DATA_PATH:-./data}:/data:ro      # the EDA page reads the CSVs directly
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  models:

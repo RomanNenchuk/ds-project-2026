@@ -1,0 +1,8 @@
+# Frontend image (Docker): no ML libraries at all.
+streamlit==1.39.0
+plotly==5.24.1
+pandas==2.2.3
+numpy==1.26.4
+requests==2.32.3
+python-dotenv==1.0.1
+pyarrow==17.0.0
